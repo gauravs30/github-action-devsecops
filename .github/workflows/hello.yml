@@ -1,0 +1,38 @@
+# This is workflow name
+# Workflow [No indentation required for naming the workflow]
+name: Hello 
+
+# runs on an automatic trigger, whenever change is pushed to branch (deployment)
+# On tells when the workflow should run (Give indentation by tab)
+on:
+  # workflow_dispatch:
+  push:
+    branches: [main]
+  #   paths:
+  #     - '**.html'
+
+  pull_request:
+    branches: [main]
+
+# Job tells what the workflow should do, there can be one or more than one jobs, hence we write Jobs
+# jobs is an object so needs indentation
+# these are jobs inside the workflow
+jobs:
+  # 1st Job (give indentation)
+  # this is the name of the job
+  greet:
+    # this is github runner, each job runs on a runner
+    runs-on: ubuntu-latest
+    # That ephermal container will have steps to execute, hence name those steps and use run: run has the command
+    steps:
+      - name: say hello to users
+        run: echo "Hello Dosto"
+
+      - name: say hello to username
+        run: echo "Hello $USER"
+
+  details:
+    runs-on: ubuntu-latest
+    steps:
+      - name: version of python, docker, etc
+        run: docker --version && python --version
